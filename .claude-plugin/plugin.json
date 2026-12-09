@@ -1,8 +1,8 @@
 {
   "name": "gimmeclip",
   "displayName": "gimmeclip",
-  "version": "0.5.0",
-  "description": "Plan short videos with Claude: shot ideas and talking-head scripts as text, and a link that opens the plan in gimmeclip Studio.",
+  "version": "0.6.0",
+  "description": "Your gimmeclip clip library in Claude: list your saved clips, play them, export the MP4 and delete the ones you no longer need.",
   "author": {
     "name": "Lucas Espindola",
     "url": "https://lucasespindola.com"
@@ -12,10 +12,9 @@
   "license": "MIT",
   "keywords": [
     "video",
-    "script",
-    "shot list",
-    "storyboard",
-    "shorts",
+    "clips",
+    "library",
+    "export",
     "mcp"
   ],
   "icon": "./.claude-plugin/icon.png",

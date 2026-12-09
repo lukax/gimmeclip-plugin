@@ -9,7 +9,7 @@
     {
       "name": "gimmeclip",
       "source": "./",
-      "description": "Plan short videos with Claude: shot ideas and talking-head scripts as text, and a link that opens the plan in gimmeclip Studio.",
+      "description": "Your gimmeclip clip library in Claude: list your saved clips, play them, export the MP4 and delete the ones you no longer need.",
       "category": "productivity",
       "tags": [
         "video",

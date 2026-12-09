@@ -1,25 +1,25 @@
-# gimmeclip · 0.5.0
+# gimmeclip · 0.6.0
 
-Plan short videos with Claude: three concrete shot ideas for a short vertical clip, or a Hook, Body and CTA script for a talking-head video, as text. When you like a plan, get a link that opens it in gimmeclip Studio, where you adjust it and make the video yourself.
+Your gimmeclip clip library in Claude. List the clips you've saved on gimmeclip.com, play one, export its MP4, and delete the ones you no longer need.
 
 ## Example prompts
 
-- Give me three shot ideas for a 6-second clip of a paper boat sailing down a rainy street.
-- Write a 45-second talking-head script about cutting dead air in short videos.
-- Plan an opening shot for my coffee shop's reel, then give me a Studio link for the one I pick.
+- What clips do I have saved on gimmeclip, and which expire this week?
+- Give me the download link for my clip "Morning routine".
+- Delete my clips about the old product launch.
 
 ## Skill
 
 | Skill | What it does |
 | --- | --- |
-| `gimmeclip-plan` | Shot ideas and scripts as text, and a Studio link for the chosen plan. |
+| `gimmeclip-library` | Lists your clips, gives watch and download links, and deletes clips after you confirm. |
 
 ## What it runs and sends
 
-- The plugin adds one remote MCP server, `https://gimmeclip.com/mcp/claude`, run by gimmeclip. It has no hooks or scripts, installs no packages and reads no keys or files from your machine. Its tools return text and links; they make no images, video or audio.
-- Each call sends gimmeclip your idea or script topic and the options you gave. Nothing else from the conversation is sent.
-- Other models write the text. Shot ideas are written by Llama 3.3 70B by Meta on Cloudflare Workers AI, and scripts by GPT-4o mini by OpenAI through OpenRouter. They get your idea or topic, not your conversation.
-- Shot ideas are free. A script uses one of the day's free AI requests, then $0.02 of credits; Claude tells you the price and asks before writing one, and a retried request is never charged twice.
+- The plugin adds one remote MCP server, `https://gimmeclip.com/mcp/claude`, run by gimmeclip. You sign in to your gimmeclip account through Claude's connector sign-in. It has no hooks or scripts, installs no packages and reads no keys or files from your machine.
+- Its three tools only read and manage clips you already made: `list_clips`, `get_clip` and `delete_clip`. They don't make new clips, fetch other websites or use AI models.
+- Each call sends gimmeclip which clip you asked about. Nothing else from the conversation is sent.
+- Watch links play your clip on gimmeclip.com, and download links export its MP4. Clips are kept for 30 days from when they were made. Deleting a clip can't be undone, so Claude asks you first.
 - See the [privacy policy](https://gimmeclip.com/privacy/).
 
 ## Install from GitHub
