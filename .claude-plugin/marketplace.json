@@ -9,7 +9,7 @@
     {
       "name": "gimmeclip",
       "source": "./",
-      "description": "Make videos from your own ideas and uploads: talking-head videos with an AI presenter or your Digital Twin, UGC product ads, videos and B-roll from a description, and scripts. Priced before anything starts.",
+      "description": "Plan short videos with Claude: shot ideas and talking-head scripts as text, and a link that opens the plan in gimmeclip Studio.",
       "category": "productivity",
       "tags": [
         "video",
