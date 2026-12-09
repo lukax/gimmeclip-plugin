@@ -1,5 +1,8 @@
 {
   "mcpServers": {
-    "gimmeclip": { "type": "http", "url": "https://gimmeclip.com/mcp" }
+    "gimmeclip": {
+      "type": "http",
+      "url": "https://gimmeclip.com/mcp/claude"
+    }
   }
 }

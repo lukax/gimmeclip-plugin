@@ -1,8 +1,8 @@
 {
   "name": "gimmeclip",
   "displayName": "gimmeclip",
-  "version": "0.2.0",
-  "description": "Download, clip, caption and transcribe public videos from YouTube, TikTok, Instagram, X, Twitch and more; follow YouTube channels and clip their new videos.",
+  "version": "0.3.0",
+  "description": "Find the best moments in public videos from YouTube, TikTok, Instagram, X, Twitch and more, read their transcripts, and get links to clip them in gimmeclip’s editor.",
   "author": {
     "name": "Lucas Espindola",
     "url": "https://lucasespindola.com"
@@ -13,7 +13,7 @@
   "keywords": [
     "video",
     "clips",
-    "download",
+    "shorts",
     "transcript",
     "captions",
     "youtube",
