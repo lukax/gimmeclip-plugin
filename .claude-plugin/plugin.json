@@ -1,8 +1,8 @@
 {
   "name": "gimmeclip",
   "displayName": "gimmeclip",
-  "version": "0.3.0",
-  "description": "Find the best moments in public videos from YouTube, TikTok, Instagram, X, Twitch and more, read their transcripts, and get links to clip them in gimmeclip’s editor.",
+  "version": "0.4.0",
+  "description": "Make videos from your own ideas and uploads: talking-head videos with an AI presenter or your Digital Twin, UGC product ads, videos and B-roll from a description, and scripts. Priced before anything starts.",
   "author": {
     "name": "Lucas Espindola",
     "url": "https://lucasespindola.com"
@@ -12,11 +12,11 @@
   "license": "MIT",
   "keywords": [
     "video",
-    "clips",
-    "shorts",
-    "transcript",
-    "captions",
-    "youtube",
+    "ai video",
+    "presenter",
+    "ugc ads",
+    "b-roll",
+    "script",
     "mcp"
   ],
   "icon": "./.claude-plugin/icon.png",
