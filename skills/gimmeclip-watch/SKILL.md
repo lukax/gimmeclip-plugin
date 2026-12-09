@@ -1,28 +1,13 @@
 ---
 name: gimmeclip-watch
-description: Follow YouTube channels with gimmeclip so their new videos land in an inbox, optionally with proposed moments to clip, and work through that inbox. Use when the user wants to keep up with a channel, see its latest uploads, or clip new videos as they come out. Following needs a gimmeclip API key; listing a channel's latest videos doesn't.
-metadata:
-  openclaw:
-    homepage: https://gimmeclip.com/docs/
-    requires:
-      bins:
-        - node
-    envVars:
-      - name: GIMMECLIP_API_KEY
-        required: false
-        description: gimmeclip API key (gc_…), sent as a Bearer token. Needed for follows and the inbox.
+description: Follow YouTube channels with gimmeclip so their new videos land in an inbox, optionally with proposed moments to clip, and work through that inbox. Use when the user wants to keep up with a channel, see its latest uploads, or clip new videos as they come out. Following needs a gimmeclip account; listing a channel's latest videos doesn't.
 ---
 
-With the gimmeclip MCP connection, call its tools directly; discover the client's actual qualified tool names rather than guessing a prefix. If MCP is unavailable, run the bundled helper (Node 18+) with `GIMMECLIP_API_KEY` set:
+With the gimmeclip MCP connection, call its tools directly; discover the client's actual qualified tool names rather than guessing a prefix.
 
-```sh
-node <skill-directory>/scripts/gimmeclip.mjs call get_channel_videos '{"url":"https://www.youtube.com/@channel"}'
-node <skill-directory>/scripts/gimmeclip.mjs call inbox
-```
+**Latest videos, no account:** `get_channel_videos` with a channel link (`/@name`, `/channel/UC…`, `/c/…`, `/user/…`) lists up to 15, newest first. A playlist link gives its first 15 by position.
 
-**Latest videos, no key:** `get_channel_videos` with a channel link (`/@name`, `/channel/UC…`, `/c/…`, `/user/…`) lists up to 15, newest first. A playlist link gives its first 15 by position.
-
-**Follow** (needs a key: without one, tell the user to log in at https://gimmeclip.com/account and create one, then stop). Before calling `follow_channel`, confirm the rule with the user in one line:
+**Follow** (needs a signed-in gimmeclip account: if `follow_channel` says it needs one, pass on its sign-in steps and stop). Before calling `follow_channel`, confirm the rule with the user in one line:
 
 - `words`: only videos whose title has one of these. Omit for every video.
 - `shorts: false` to skip Shorts. `days` to stop after that many days.

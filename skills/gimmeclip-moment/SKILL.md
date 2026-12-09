@@ -1,24 +1,9 @@
 ---
 name: gimmeclip-moment
 description: Make a short vertical or square captioned clip of the best (or a named) moment of a public video with gimmeclip, and return a watch link. Use when the user wants a clip, short, reel or TikTok-style cut from a YouTube, TikTok, Instagram, X, Twitch, Kick or other public video link; not for private videos or files on disk.
-metadata:
-  openclaw:
-    homepage: https://gimmeclip.com/docs/
-    requires:
-      bins:
-        - node
-    envVars:
-      - name: GIMMECLIP_API_KEY
-        required: false
-        description: Optional gimmeclip API key (gc_…), sent as a Bearer token for the account's own daily limits.
 ---
 
-With the gimmeclip MCP connection, call its tools directly; discover the client's actual qualified tool names rather than guessing a prefix. If MCP is unavailable, run the bundled helper (Node 18+), which calls the same tools and resumes unfinished jobs by their id:
-
-```sh
-node <skill-directory>/scripts/gimmeclip.mjs call get_transcript '{"url":"https://www.youtube.com/watch?v=VIDEO_ID"}' --text
-node <skill-directory>/scripts/gimmeclip.mjs call edit_video '{"url":"…","start":61.2,"end":75.8,"captions_language":"source"}'
-```
+With the gimmeclip MCP connection, call its tools directly; discover the client's actual qualified tool names rather than guessing a prefix.
 
 1. **Find the moment.** If the user gave times, use them. Otherwise call `get_transcript` (pass `start` and `end` to transcribe only a region of a long video), read its `text_url` raw (for example `curl -fsS '<text_url>'`, not a fetch tool that summarizes), and pick the passage that best matches what the user asked for. Start and end at sentence boundaries; `edit_video` keeps at most 15 seconds, so pick a tight passage rather than trimming one mid-sentence.
 2. **Show it before rendering** when you chose the moment: give the times (`m:ss–m:ss`) and the quoted line, and ask whether to make it. Skip this when the user already named the times or said to go ahead. Each new edit counts against the daily edits limit; repeating the exact same edit is free.

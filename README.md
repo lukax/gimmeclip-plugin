@@ -20,10 +20,10 @@ Turn public video links into files, watch links, captioned vertical clips and ti
 
 ## What it runs and sends
 
-- The plugin adds one remote MCP server, `https://gimmeclip.com/mcp`, run by gimmeclip. It has no hooks and installs no packages.
+- The plugin adds one remote MCP server, `https://gimmeclip.com/mcp`, run by gimmeclip. It has no hooks or scripts, installs no packages and reads no keys or files from your machine.
 - Each call sends gimmeclip the video link and the options you asked for, such as times, format, frame, caption language, an edit idea or what to look for. Nothing else from the conversation is sent.
 - gimmeclip fetches the public video from its site and returns links on gimmeclip.com. Watch links, clips and transcripts are kept up to 30 days; download links stop working 15 minutes after their last request. Guest limits are counted per IP address, which is kept for two days. See the [privacy policy](https://gimmeclip.com/privacy/).
-- Each skill also bundles `scripts/gimmeclip.mjs`, a dependency-free Node 18+ helper for agents without MCP. It talks only to `https://gimmeclip.com/mcp`, sends `GIMMECLIP_API_KEY` as a Bearer token when you set it, resumes unfinished jobs by ID and retries only calls that are safe to repeat. Claude uses the MCP server instead.
+- To read a transcript, Claude fetches its text from the gimmeclip.com link the tool returns.
 
 ## Account (optional)
 
@@ -33,51 +33,17 @@ Guests share daily [limits](https://gimmeclip.com/docs/#limits). Following chann
 claude mcp add --transport http gimmeclip-account https://gimmeclip.com/mcp/account
 ```
 
-Other clients can send an [account key](https://gimmeclip.com/account/) as `Authorization: Bearer gc_…`. A rejected key fails with HTTP 401 and is never retried anonymously.
+## Install from GitHub
 
-## Other ways to install
-
-Claude Code:
+In Claude Code:
 
 ```
-/plugin marketplace add lukax/gimmeclip-skills
+/plugin marketplace add lukax/gimmeclip-plugin
 /plugin install gimmeclip@gimmeclip
 ```
 
-Codex:
-
-```sh
-codex plugin marketplace add lukax/gimmeclip-skills
-codex plugin add gimmeclip@gimmeclip
-```
-
-Any agent (skills.sh):
-
-```sh
-npx skills add lukax/gimmeclip-skills
-```
-
-Gemini CLI:
-
-```sh
-gemini extensions install https://github.com/lukax/gimmeclip-skills
-```
-
-MCP only, no skills:
-
-```sh
-claude mcp add --transport http gimmeclip https://gimmeclip.com/mcp
-```
-
-Without a marketplace: `claude --plugin-dir /absolute/path/to/gimmeclip-skills`. For manual installs, copy each skill folder, including `scripts/gimmeclip.mjs`, to `.agents/skills/` (project) or `~/.agents/skills/` (personal), then start a new session.
-
-The helper on its own:
-
-```sh
-node skills/gimmeclip-notes/scripts/gimmeclip.mjs tools
-node skills/gimmeclip-notes/scripts/gimmeclip.mjs call get_transcript '{"url":"https://www.youtube.com/watch?v=VIDEO_ID"}' --text
-```
+For Codex, Gemini CLI and other agents, use [gimmeclip-skills](https://github.com/lukax/gimmeclip-skills).
 
 ## Support
 
-Use the [contact page](https://gimmeclip.com/contact/) or open a [GitHub issue](https://github.com/lukax/gimmeclip-skills/issues). MIT license.
+Use the [contact page](https://gimmeclip.com/contact/) or open a [GitHub issue](https://github.com/lukax/gimmeclip-plugin/issues). MIT license.

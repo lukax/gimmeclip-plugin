@@ -1,24 +1,9 @@
 ---
 name: gimmeclip-download
 description: Download a public video, its audio as MP3, just a part of it, or a short looping GIF with gimmeclip, and return a file link. Use when the user wants the file of a video from YouTube, TikTok, Instagram, X, Reddit, Twitch, Kick or another supported site; not for private, paywalled or DRM-protected videos.
-metadata:
-  openclaw:
-    homepage: https://gimmeclip.com/docs/
-    requires:
-      bins:
-        - node
-    envVars:
-      - name: GIMMECLIP_API_KEY
-        required: false
-        description: Optional gimmeclip API key (gc_…), sent as a Bearer token for the account's own daily limits.
 ---
 
-With the gimmeclip MCP connection, call its tools directly; discover the client's actual qualified tool names rather than guessing a prefix. If MCP is unavailable, run the bundled helper (Node 18+), which calls the same tools and waits for long exports by their id:
-
-```sh
-node <skill-directory>/scripts/gimmeclip.mjs call get_video_info '{"url":"https://x.com/user/status/123"}'
-node <skill-directory>/scripts/gimmeclip.mjs call download_video '{"url":"https://x.com/user/status/123","quality":"720"}'
-```
+With the gimmeclip MCP connection, call its tools directly; discover the client's actual qualified tool names rather than guessing a prefix.
 
 1. Call `get_video_info` first when the post may hold several videos (carousels, threads) or the user asked about quality or length. It lists each item with its qualities; pass the right `item` (1-based) from then on.
 2. Call `download_video` with `{ url }` and what the user asked for:

@@ -1,23 +1,9 @@
 ---
 name: gimmeclip-notes
 description: Transcribe the speech of a public video with gimmeclip, including on sites without captions (TikTok, Instagram, X, Twitch, Kick), and answer questions or write timestamped notes, quotes or a summary from it. Use when the user wants to know what a video says; not for describing what is on screen.
-metadata:
-  openclaw:
-    homepage: https://gimmeclip.com/docs/
-    requires:
-      bins:
-        - node
-    envVars:
-      - name: GIMMECLIP_API_KEY
-        required: false
-        description: Optional gimmeclip API key (gc_…), sent as a Bearer token for the account's own daily limits.
 ---
 
-With the gimmeclip MCP connection, call its tools directly; discover the client's actual qualified tool names rather than guessing a prefix. If MCP is unavailable, run the bundled helper (Node 18+); `--text` waits for the transcript and prints it:
-
-```sh
-node <skill-directory>/scripts/gimmeclip.mjs call get_transcript '{"url":"https://www.tiktok.com/@user/video/123"}' --text
-```
+With the gimmeclip MCP connection, call its tools directly; discover the client's actual qualified tool names rather than guessing a prefix.
 
 1. Call `get_transcript` with `{ url }`. For a long video where the user cares about one part, pass `start` and `end` in seconds to transcribe only that. Pass `item` for a post with several videos (see `get_video_info`).
 2. If it returns a `transcript_id` that's still working, call `get_transcript` with only `{ transcript_id }` until it's done. Don't resend the `url`.
